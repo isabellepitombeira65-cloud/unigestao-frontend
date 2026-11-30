@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniGestão | Sistema Acadêmico</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+
+    <aside>
+        <h2>🎓 UniGestão</h2>
+        <p>GESTÃO ACADÊMICA</p>
+
+        <nav>
+            <button data-view="dashboard">Visão geral</button>
+            <button data-view="students">Alunos</button>
+            <button data-view="courses">Cursos</button>
+        </nav>
+
+        <small>Projeto acadêmico</small>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <small>SISTEMA ACADÊMICO</small>
+                <h1 id="title">Visão geral</h1>
+            </div>
+            <span id="status">Conectando...</span>
+        </header>
+
+        <section id="dashboard" class="view">
+            <div class="hero">
+                <small>BEM-VINDO AO UNIGESTÃO</small>
+                <h2>Gestão acadêmica simples e organizada.</h2>
+                <p>Gerencie alunos e cursos em um só lugar.</p>
+                <button data-action="new-student">+ Cadastrar aluno</button>
+            </div>
+
+            <div class="stats">
+                <article>
+                    <small>Total de alunos</small>
+                    <strong id="student-count">0</strong>
+                </article>
+
+                <article>
+                    <small>Cursos disponíveis</small>
+                    <strong id="course-count">0</strong>
+                </article>
+            </div>
+
+            <article>
+                <h2>Alunos recentes</h2>
+                <div id="recent"></div>
+            </article>
+        </section>
+
+        <section id="students" class="view hidden">
+            <article>
+                <div class="heading">
+                    <div>
+                        <small>GESTÃO ACADÊMICA</small>
+                        <h2>Alunos</h2>
+                    </div>
+                    <button data-action="new-student">+ Novo aluno</button>
+                </div>
+
+                <input id="student-search" placeholder="Buscar aluno por nome ou e-mail">
+
+                <div id="students-list"></div>
+            </article>
+        </section>
+
+        <section id="courses" class="view hidden">
+            <article>
+                <div class="heading">
+                    <div>
+                        <small>CATÁLOGO ACADÊMICO</small>
+                        <h2>Cursos</h2>
+                    </div>
+                    <button data-action="new-course">+ Novo curso</button>
+                </div>
+
+                <input id="course-search" placeholder="Buscar curso">
+
+                <div id="courses-list" class="cards"></div>
+            </article>
+        </section>
+
+        <footer>
+            UniGestão · Sistema acadêmico demonstrativo
+        </footer>
+    </main>
+
+    <dialog id="student-modal">
+        <form id="student-form">
+            <h2 id="student-modal-title">Novo aluno</h2>
+
+            <input type="hidden" id="student-id">
+
+            <label>
+                Nome completo
+                <input id="student-name" required maxlength="120">
+            </label>
+
+            <label>
+                E-mail
+                <input id="student-email" type="email" required maxlength="180">
+            </label>
+
+            <label>
+                Curso
+                <select id="student-course" required></select>
+            </label>
+
+            <div class="actions">
+                <button type="button" data-action="close">Cancelar</button>
+                <button>Salvar aluno</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="course-modal">
+        <form id="course-form">
+            <h2 id="course-modal-title">Novo curso</h2>
+
+            <input type="hidden" id="course-id">
+
+            <label>
+                Nome do curso
+                <input id="course-name" required maxlength="120">
+            </label>
+
+            <label>
+                Descrição
+                <textarea id="course-description" maxlength="1000"></textarea>
+            </label>
+
+            <div class="actions">
+                <button type="button" data-action="close">Cancelar</button>
+                <button>Salvar curso</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast"></div>
+
+</body>
+</html>
